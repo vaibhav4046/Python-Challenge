@@ -6,12 +6,12 @@ me = {
     'hair color': 'brown'
 }
 
-# bracket access to change values
+# bracket way
 me['name'] = 'Vaibhav Lalwani'
 me['age'] = 25
-# .get() only reads a value, it can't set one, so use it to check what's there now
+# .get() can only read, not set, so using it to check the new values
 print(me.get('name'), me.get('age'))
-# if i want to set something with a method then update() does it
+# update() is the method way of setting stuff
 me.update({'hair color': 'black'})
 print(me.get('hair color'))
 

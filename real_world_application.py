@@ -67,14 +67,12 @@ crayola1990 = [
 # There are multiple ways to do something like this but you might consider using split and join
 
 
-# works on any list of color names, one pass, nothing hardcoded
-slugs = []
+# nothing hardcoded so boss can swap in any crayola box later
 i = 0
 while i < len(crayola1990):
     name = crayola1990[i]
-    # split() with no args also eats extra spaces, then join with hyphens
+    # split() w/ no args also gets rid of double spaces, then join w/ dashes
     crayola1990[i] = '-'.join(name.lower().split())
-    slugs.append(crayola1990[i])
     i += 1
 
 for slug in crayola1990:
