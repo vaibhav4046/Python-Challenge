@@ -1,6 +1,7 @@
 # 1. What is the length of the contacts list?
 
 contacts = []
+print(len(contacts))   # 0, its empty at this point
 
 
 # 2. Add the following people to the contacts list.
@@ -35,6 +36,15 @@ tom = {
     'title': 'instructor'
 }
 
+# one extend call, same as 5 appends but shorter
+contacts.extend([jake, matt, tony, andrew, tom])
+print(len(contacts))   # 5
 
 # 3. Woops after adding all of those people to the same contacts list you realized you need a list just the instructors.
 # create a new variable named instructors and populate it using the contacts list.
+
+instructors = []
+for person in contacts:
+    if person['title'] == 'instructor':
+        instructors.append(person)
+print(instructors)   # mark, darryl, tom

@@ -65,3 +65,17 @@ crayola1990 = [
 # Remember strings are immutable but the value of a variable can be adjusted as often as needed.
 # Take advantage of the methods available on strings https://docs.python.org/3/library/stdtypes.html#string-methods
 # There are multiple ways to do something like this but you might consider using split and join
+
+
+# works on any list of color names, one pass, nothing hardcoded
+slugs = []
+i = 0
+while i < len(crayola1990):
+    name = crayola1990[i]
+    # split() with no args also eats extra spaces, then join with hyphens
+    crayola1990[i] = '-'.join(name.lower().split())
+    slugs.append(crayola1990[i])
+    i += 1
+
+for slug in crayola1990:
+    print(slug)
