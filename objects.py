@@ -6,17 +6,21 @@ me = {
     'hair color': 'brown'
 }
 
-# bracket way
+# Bracket access assigns; .get() reads without raising KeyError on a missing key.
 me['name'] = 'Vaibhav Lalwani'
 me['age'] = 25
-# .get() can only read, not set, so using it to check the new values
-print(me.get('name'), me.get('age'))
-# update() is the method way of setting stuff
-me.update({'hair color': 'black'})
-print(me.get('hair color'))
+me['hair color'] = 'black'
 
 
 # 2. Iterate over the object to print the property or key names
 
-for key in me:
-    print(key)
+
+def main() -> None:
+    print(me.get('name'), me.get('age'), me.get('hair color'))
+    # Iterating a dict yields its keys.
+    for key in me:
+        print(key)
+
+
+if __name__ == "__main__":
+    main()

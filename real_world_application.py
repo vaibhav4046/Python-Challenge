@@ -1,3 +1,5 @@
+import re
+
 """Imagine you work for Crayola and your boss just told you that the Crayola1990 API needs to have a url slug generated for all of the colors names.
 To do this, you need to lowercase and hyphenate each color in the following list.
 You cannot edit the values in the list by hand as your boss is wanting a loop that can be applied to any set of crayola boxes in the future.
@@ -67,13 +69,27 @@ crayola1990 = [
 # There are multiple ways to do something like this but you might consider using split and join
 
 
-# nothing hardcoded so boss can swap in any crayola box later
-i = 0
-while i < len(crayola1990):
-    name = crayola1990[i]
-    # split() w/ no args also gets rid of double spaces, then join w/ dashes
-    crayola1990[i] = '-'.join(name.lower().split())
-    i += 1
+def slugify(name: str) -> str:
+    """Lowercase `name` and hyphenate it into a URL-safe slug.
 
-for slug in crayola1990:
-    print(slug)
+    Any run of non-alphanumeric characters collapses to a single hyphen, so
+    apostrophes, ampersands and repeated spaces in future boxes are handled.
+    """
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def slugify_all(names: list[str]) -> list[str]:
+    """Return slugs for every name without mutating the input. O(total chars)."""
+    return [slugify(name) for name in names]
+
+
+crayola1990_slugs = slugify_all(crayola1990)
+
+
+def main() -> None:
+    for slug in crayola1990_slugs:
+        print(slug)
+
+
+if __name__ == "__main__":
+    main()

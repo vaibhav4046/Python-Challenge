@@ -1,7 +1,8 @@
 # 1. What is the length of the contacts list?
 
 contacts = []
-print(len(contacts))   # 0 since nothing added yet
+
+initial_count = len(contacts)  # 0
 
 
 # 2. Add the following people to the contacts list.
@@ -36,15 +37,22 @@ tom = {
     'title': 'instructor'
 }
 
-# could do 5 appends but extend does it in one go
-contacts.extend([jake, matt, tony, andrew, tom])
-print(len(contacts))   # should be 5 now
 
 # 3. Woops after adding all of those people to the same contacts list you realized you need a list just the instructors.
 # create a new variable named instructors and populate it using the contacts list.
 
-instructors = []
-for person in contacts:
-    if person['title'] == 'instructor':
-        instructors.append(person)
-print(instructors)   # mark, darryl, tom
+contacts.extend([jake, matt, tony, andrew, tom])
+
+# 3. Derive the instructors from the single source of truth (contacts).
+INSTRUCTOR_TITLE = 'instructor'
+instructors = [person for person in contacts if person['title'] == INSTRUCTOR_TITLE]
+
+
+def main() -> None:
+    print(f"Initial contacts: {initial_count}")
+    print(f"Contacts now: {len(contacts)}")
+    print(instructors)
+
+
+if __name__ == "__main__":
+    main()
